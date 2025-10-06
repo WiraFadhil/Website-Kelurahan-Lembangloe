@@ -136,15 +136,23 @@
         </div>
     </div>
 
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-30 md:hidden">
+    </div>
+
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebar-overlay');
+            const closeSidebar = document.getElementById('close-sidebar');
 
             function toggleSidebar() {
-                sidebar.classList.toggle('-translate-x-full');
-                overlay.classList.toggle('hidden');
+                // [IMPROVEMENT] Check if elements exist before using them
+                if (sidebar && overlay) {
+                    sidebar.classList.toggle('-translate-x-full');
+                    overlay.classList.toggle('hidden');
+                }
             }
 
             if (menuToggle) {
@@ -153,10 +161,13 @@
                     toggleSidebar();
                 });
             }
+
             if (overlay) {
-                overlay.addEventListener('click', function() {
-                    toggleSidebar();
-                });
+                overlay.addEventListener('click', toggleSidebar);
+            }
+
+            if (closeSidebar) {
+                closeSidebar.addEventListener('click', toggleSidebar);
             }
         });
     </script>

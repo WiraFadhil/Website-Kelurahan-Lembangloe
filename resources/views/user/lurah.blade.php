@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Wakil Bupati - Kabupaten Jeneponto</title>
+    <title>Profil lurah - Kabupaten Jeneponto</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
                 <span class="mx-2 text-gray-500">/</span>
                 <a href="#" class="hover:underline text-blue-600">Kepala Daerah</a>
                 <span class="mx-2 text-gray-500">/</span>
-                <span class="text-gray-700">Wakil Bupati</span>
+                <span class="text-gray-700">lurah</span>
             </div>
         </section>
 
@@ -42,66 +42,67 @@
 
                     {{-- KOLOM KIRI: FOTO & IDENTITAS --}}
                     <div class="w-full md:w-1/3 lg:w-1/4 flex-shrink-0 text-center mb-8 md:mb-0">
-                        <img src="{{ $wakilBupati->foto ? asset('storage/' . $wakilBupati->foto) : 'https://placehold.co/400x500/E2E8F0/334155?text=Foto+Wakil+Bupati' }}"
-                            alt="Foto {{ $wakilBupati->nama }}"
-                            class="rounded-lg shadow-md mx-auto w-64 h-80 object-cover">
+                        <img src="{{ $lurah->foto ? asset('storage/' . $lurah->foto) : 'https://placehold.co/400x500/E2E8F0/334155?text=Foto+lurah' }}"
+                            alt="Foto {{ $lurah->nama }}" class="rounded-lg shadow-md mx-auto w-64 h-80 object-cover">
                         <div class="mt-6">
-                            <h1 class="text-2xl lg:text-3xl font-bold text-slate-800">{{ $wakilBupati->nama }}</h1>
-                            <p class="text-blue-600 font-semibold text-lg mt-1">{{ $wakilBupati->jabatan }}</p>
+                            <h1 class="text-2xl lg:text-3xl font-bold text-slate-800">{{ $lurah->nama }}</h1>
+                            <p class="text-blue-600 font-semibold text-lg mt-1">{{ $lurah->jabatan }}</p>
                         </div>
                     </div>
 
-                    {{-- KOLOM KANAN: PROFIL LENGKAP (SESUAI GAMBAR REFERENSI) --}}
+                    {{-- KOLOM KANAN: PROFIL LENGKAP (SESUAI GAMBAR) --}}
                     <div class="w-full md:w-2/3 lg:w-3/4">
 
+                        {{-- Menggunakan Definition List (<dl>) yang semantik untuk pasangan key-value --}}
                         <dl class="text-base">
 
                             {{-- Baris Nama --}}
                             <div class="grid grid-cols-12 gap-x-4 py-3">
                                 <dt class="col-span-4 md:col-span-3 font-semibold text-slate-600">Nama</dt>
-                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $wakilBupati->nama }}</dd>
+                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $lurah->nama }}</dd>
                             </div>
 
                             {{-- Baris Tempat/Tanggal Lahir --}}
-                            <div class="grid grid-cols-12 gap-x-4 py-3 border-t border-slate-100">
-                                <dt class="col-span-4 md:col-span-3 font-semibold text-slate-600">Tempat/Tanggal Lahir
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-x-4 py-3 border-t border-slate-100">
+                                <dt class="md:col-span-3 font-semibold text-slate-600">
+                                    Tempat/Tanggal Lahir
                                 </dt>
-                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $wakilBupati->tempat_lahir }},
-                                    {{ \Carbon\Carbon::parse($wakilBupati->tanggal_lahir)->translatedFormat('d F Y') }}
+                                <dd class="md:col-span-9 text-slate-800">
+                                    {{ $lurah->tempat_lahir }},
+                                    {{ \Carbon\Carbon::parse($lurah->tanggal_lahir)->translatedFormat('d F Y') }}
                                 </dd>
                             </div>
 
                             {{-- Baris Agama --}}
                             <div class="grid grid-cols-12 gap-x-4 py-3 border-t border-slate-100">
                                 <dt class="col-span-4 md:col-span-3 font-semibold text-slate-600">Agama</dt>
-                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $wakilBupati->agama }}</dd>
+                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $lurah->agama }}</dd>
                             </div>
 
                             {{-- Baris Jabatan --}}
                             <div class="grid grid-cols-12 gap-x-4 py-3 border-t border-slate-100">
                                 <dt class="col-span-4 md:col-span-3 font-semibold text-slate-600">Jabatan</dt>
-                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $wakilBupati->jabatan }}
-                                    Periode 2025 - 2030</dd>
+                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $lurah->jabatan }} Periode
+                                    2025 - 2030</dd>
                             </div>
 
                             {{-- Baris Alamat --}}
                             <div class="grid grid-cols-12 gap-x-4 py-3 border-t border-slate-100">
                                 <dt class="col-span-4 md:col-span-3 font-semibold text-slate-600">Alamat</dt>
-                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $wakilBupati->alamat }}</dd>
+                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $lurah->alamat }}</dd>
                             </div>
 
-                            {{-- Baris Nama Suami --}}
+                            {{-- Baris Nama Istri --}}
                             <div class="grid grid-cols-12 gap-x-4 py-3 border-t border-slate-100">
-                                <dt class="col-span-4 md:col-span-3 font-semibold text-slate-600">Nama istri</dt>
-                                <dd class="col-span-8 md:col-span-9 text-slate-800">:
-                                    {{ $wakilBupati->nama_istri ?? '-' }}</dd>
+                                <dt class="col-span-4 md:col-span-3 font-semibold text-slate-600">Nama Istri</dt>
+                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $lurah->nama_istri ?? '-' }}
+                                </dd>
                             </div>
 
                             {{-- Baris Anak --}}
                             <div class="grid grid-cols-12 gap-x-4 py-3 border-t border-slate-100">
                                 <dt class="col-span-4 md:col-span-3 font-semibold text-slate-600">Anak</dt>
-                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $wakilBupati->anak ?? '-' }}
-                                </dd>
+                                <dd class="col-span-8 md:col-span-9 text-slate-800">: {{ $lurah->anak ?? '-' }}</dd>
                             </div>
 
                             {{-- Baris Riwayat Jabatan --}}
@@ -112,9 +113,11 @@
                                     {{-- Menggunakan Ordered List (<ol>) untuk penomoran otomatis --}}
                                     <ol class="list-outside list-[decimal] space-y-1">
                                         {{-- Data placeholder, idealnya dari database --}}
-                                        <li>Anggota DPRD Kabupaten Jeneponto (2014 - 2019)</li>
-                                        <li>Ketua Komisi IV DPRD Jeneponto (2019 - 2024)</li>
-                                        <li>Wakil Bupati Jeneponto (2025 - Sekarang)</li>
+                                        <li>Kepala Seksi Pembangunan Desa (2006 - 2010)</li>
+                                        <li>Camat Kecamatan Binamu (2010 - 2015)</li>
+                                        <li>Kepala Dinas Pendidikan dan Kebudayaan (2015 - 2020)</li>
+                                        <li>Wakil lurah Jeneponto (2020 - 2025)</li>
+                                        <li>lurah Jeneponto (2025 - Sekarang)</li>
                                     </ol>
                                 </dd>
                             </div>
@@ -128,7 +131,6 @@
     </main>
 
     @include('layouts.footer')
-
 
     <script>
         // Menunggu hingga seluruh dokumen HTML selesai dimuat

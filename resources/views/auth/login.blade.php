@@ -45,7 +45,6 @@
 
                 <form method="POST" action="{{ route('login') }}">
                     @csrf
-
                     <div>
                         <x-input-label for="email" value="Alamat Email" class="font-semibold" />
                         <div class="relative mt-1">

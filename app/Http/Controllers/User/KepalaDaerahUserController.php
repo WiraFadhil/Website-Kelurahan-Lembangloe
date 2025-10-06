@@ -8,16 +8,10 @@ use App\Models\KepalaDaerah;
 
 class KepalaDaerahUserController extends Controller
 {
-    public function bupati()
+    public function lurah()
     {
-        $bupati = KepalaDaerah::where('jabatan', 'Bupati Jeneponto')->firstOrFail();
-        return view('user.bupati', compact('bupati'));
-    }
-
-    public function wakilBupati()
-    {
-        $wakilBupati = KepalaDaerah::where('jabatan', 'Wakil Bupati Jeneponto')->firstOrFail();
-        return view('user.wakil-bupati', compact('wakilBupati'));
+        $lurah = KepalaDaerah::where('jabatan', 'Lurah Balang Baru')->firstOrFail();
+        return view('user.lurah', compact('lurah'));
     }
 
 

@@ -17,12 +17,21 @@ use App\Http\Controllers\User\ArtikelUserController;
 use App\Http\Controllers\User\PenghargaanController;
 use App\Http\Controllers\Admin\PenghargaanAdminController;
 use App\Http\Controllers\Admin\DashboardAdminController;
+use App\Http\Controllers\Admin\PegawaiController;
+use App\Http\Controllers\User\StatistikController;
+use App\Http\Controllers\Admin\StatistikAdminController;
+use App\Http\Controllers\Admin\SliderController;
+use App\Http\Controllers\User\GambaranUmumController;
+use App\Http\Controllers\Admin\PengaduanController;
+
+
+
+
 
 // ROUTE UNTUK TAMPILAN UMUM
 
-Route::get('/kepala-daerah/bupati', [KepalaDaerahUserController::class, 'bupati'])
-    ->name('user.bupati');
-Route::get('/wakilbupati', [KepalaDaerahUserController::class, 'wakilBupati'])->name('user.wakil-bupati');
+Route::get('/kepala-daerah/lurah', [KepalaDaerahUserController::class, 'lurah'])
+    ->name('user.lurah');
 
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -34,12 +43,103 @@ Route::get('/artikel', [ArtikelUserController::class, 'index'])->name('user.arti
 Route::get('/artikel/{artikel}', [ArtikelUserController::class, 'show'])->name('user.detail-artikel');
 
 Route::get('/galeri', [AlbumUserController::class, 'albums'])->name('user.galeri');
-
-//)
-// Route::view('/pengumuman', 'user.pengumuman')->name('user.pengumuman');
 Route::get('/detailalbum/{id}', [AlbumUserController::class, 'show'])->name('album.show');  
+Route::get('/gambaranumum', [GambaranUmumController::class, 'gambaranUmum'])->name('user.gambaran-umum');
+
+route::view('/layanan', 'user.layanan')->name('user.layanan');
+Route::get('/layanan/surat-keterangan', [GambaranUmumController::class, 'layananSuratKeterangan'])->name('user.surat-keterangan');
+Route::get('/layanan/administrasi-kependudukan', [GambaranUmumController::class, 'layananAdministrasi'])->name('user.administrasi-kependudukan');
+Route::get('/layanan/pengaduan-masyarakat', [GambaranUmumController::class, 'layananPengaduan'])->name('user.pengaduan');
 
 
+Route::get('/pengaduanadmin', [PengaduanController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.pengaduan');
+
+Route::post('/pengaduan', [PengaduanController::class, 'store'])->name('pengaduan.store');
+
+
+Route::get('/pengaduanadmin/{pengaduan}', [PengaduanController::class, 'show'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.show-pengaduan');
+
+Route::get('/pengaduanadmin/{pengaduan}/edit', [PengaduanController::class, 'edit'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.pengaduan.edit');
+
+Route::put('/pengaduanadmin/{pengaduan}', [PengaduanController::class, 'update'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.pengaduan.update');
+
+Route::delete('/pengaduanadmin/{pengaduan}', [PengaduanController::class, 'destroy'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.pengaduan.destroy');
+
+
+
+
+
+// ROUTE UNTUK ADMIN SLIDER
+
+Route::get('/slideradmin', [SliderController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.slider');
+
+Route::get('/slideradmin/create', [SliderController::class, 'create'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.tambah-slider');
+
+Route::post('/slideradmin', [SliderController::class, 'store'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.slider.store');
+
+Route::get('/slideradmin/{slider}/edit', [SliderController::class, 'edit'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.edit-slider');
+
+Route::put('/slideradmin/{slider}', [SliderController::class, 'update'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.slider.update');
+
+Route::delete('/slideradmin/{slider}', [SliderController::class, 'destroy'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.slider.destroy');
+
+
+
+
+// ROUTE UNTUK ADMIN PEGAWAI
+Route::get('/pegawaiadmin', [PegawaiController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.struktur');
+
+Route::get('/pegawaiadmin/create', [PegawaiController::class, 'create'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.tambah-pegawai');
+
+Route::post('/pegawaiadmin', [PegawaiController::class, 'store'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.pegawai.store');
+
+Route::get('/pegawaiadmin/{pegawai}/edit', [PegawaiController::class, 'edit'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.edit-pegawai');
+
+Route::put('/pegawaiadmin/{pegawai}', [PegawaiController::class, 'update'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.pegawai.update');
+
+Route::delete('/pegawaiadmin/{pegawai}', [PegawaiController::class, 'destroy'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.pegawai.destroy');
+
+
+
+
+
+
+
+// PENGHARGAAN ROUTES
 Route::get('/penghargaan', [PenghargaanController::class, 'index'])->name('user.penghargaan');
 
 Route::get('/penghargaanadmin', [PenghargaanAdminController::class, 'index'])
@@ -67,9 +167,36 @@ Route::delete('/penghargaanadmin/{id}', [PenghargaanAdminController::class, 'des
     ->name('admin.penghargaan.destroy');
 
 
-Route::view('/visimisi', 'user.visi-misi')->name('user.visi-misi');
-Route::view('/gambaranumum', 'user.gambaran-umum')->name('user.gambaran-umum');
-Route::view('/datastatistik', 'user.data-statistik')->name('user.data-statistik');
+
+
+// ROUTE UNTUK STATISTIK
+Route::get('/datastatistik', [StatistikController::class, 'index'])->name('user.data-statistik');
+
+Route::get('/datastatistikadmin', [StatistikAdminController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.data-statistik');
+
+Route::get('/datastatistikadmin/create', [StatistikAdminController::class, 'create'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.tambah-data-statistik');
+
+Route::post('/datastatistikadmin', [StatistikAdminController::class, 'store'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.data-statistik.store');
+
+Route::get('/datastatistik/{statistic}/edit', [StatistikAdminController::class, 'edit'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.edit-data-statistik');
+
+Route::put('/datastatistikadmin/{statistic}', [StatistikAdminController::class, 'update']) 
+    ->middleware(['auth', 'verified'])
+    ->name('admin.data-statistik.update');
+
+Route::delete('/datastatistikadmin/{statistic}', [StatistikAdminController::class, 'destroy'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.data-statistik.destroy');
+
+
 
 Route::get('/kategori/{kategori}', [KategoriUserController::class, 'show'])->name('user.kategori');
 
@@ -112,8 +239,6 @@ Route::get('/admin/galeri/{album}', [AlbumController::class, 'show'])
 
 
 
-
-
 // END ROUTE ADMIN GALERI
 
 Route::get('/albumadmin', [AlbumController::class, 'index'])
@@ -138,34 +263,6 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::put('/photos/{photo}/set-cover', [PhotoController::class, 'setCover'])->name('photo.setcover');
 
 });
-
-
-
-// PEJABAT DAERAH ROUTES
-
-Route::get('/pejabatdaerahadmin', [PejabatDaerahController::class, 'index'])
-    ->middleware(['auth', 'verified'])
-    ->name('admin.pejabat-daerah');
-
-Route::get('/pejabatdaerahadmin/create', [PejabatDaerahController::class, 'create'])
-    ->middleware(['auth', 'verified'])
-    ->name('admin.tambah-pejabat-daerah');
-
-Route::post('/pejabatdaerahadmin', [PejabatDaerahController::class, 'store'])
-    ->middleware(['auth', 'verified'])
-    ->name('admin.pejabat-daerah-store');
-
-Route::get('/pejabat-daerah/{id}/edit', [PejabatDaerahController::class, 'edit'])
-    ->middleware(['auth', 'verified'])
-    ->name('admin.edit-pejabat-daerah');
-
-Route::put('/pejabat-daerah/{id}', [PejabatDaerahController::class, 'update'])
-    ->middleware(['auth', 'verified'])
-    ->name('admin.update-pejabat-daerah');
-
-Route::delete('/pejabat-daerah/{id}', [PejabatDaerahController::class, 'destroy'])
-    ->middleware(['auth', 'verified'])
-    ->name('admin.pejabat-daerah-destroy');
 
 
 

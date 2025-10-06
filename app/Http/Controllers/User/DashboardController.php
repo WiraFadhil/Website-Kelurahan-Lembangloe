@@ -3,28 +3,41 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\Pegawai;
+// ... model lain yang Anda butuhkan ...
 use App\Models\Berita;
-use App\Models\KategoriBerita;
 use App\Models\Album;
+use App\Models\Slider;
 
 class DashboardController extends Controller
 {
-     public function index()
+    public function index()
     {
-        // Ambil 3 berita terbaru
-        $beritas = Berita::with('kategori')
-            ->latest()
-            ->take(6)
-            ->get();
+        // Data lain tetap sama
+        $beritas = Berita::latest()->take(6)->get();
+        $albums = Album::with('cover', 'photos')->latest()->take(3)->get();
+        $sliders = Slider::where('is_active', true)->orderBy('order', 'asc')->get();
 
-        $albums = Album::with('cover', 'photos')
-                    ->latest()     // urutkan berdasarkan created_at terbaru
-                    ->take(3)      // ambil 3 album terbaru
-                    ->get();
+        // --- MULAI PERUBAHAN LOGIKA PEGAWAI ---
 
-        // Ambil 3 album terbaru (contoh kalau mau tampilkan album)
-        return view('dashboard', compact('beritas', 'albums'));
+        // Ambil Lurah
+        $lurah = Pegawai::where('jabatan', 'Lurah')->first();
+
+        // Ambil semua yang berada langsung di bawah Lurah (Sekretaris, Kasi, Imam, Link)
+        // Kita gunakan relasi 'children' yang sudah ada di model Anda
+        $bawahanLurah = Pegawai::where('parent_id', $lurah?->id)
+                                ->with('children') // Eager load staf di bawah Kasi
+                                ->orderBy('urutan', 'asc')
+                                ->get();
+        
+        // --- SELESAI PERUBAHAN ---
+
+        return view('dashboard', compact(
+            'beritas',
+            'albums',
+            'sliders',
+            'lurah',        // Ganti 'kadis' menjadi 'lurah'
+            'bawahanLurah'  // Kirim data bawahan Lurah
+        ));
     }
-
 }

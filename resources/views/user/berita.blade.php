@@ -50,7 +50,7 @@
                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                         </div>
                         <div class="p-6">
-                            <h3 class="font-bold text-lg mb-3 text-gray-800 leading-snug group-hover:text-blue-700">
+                            <h3 class="font-bold text-lg mb-3 text-gray-800 leading-snug group-hover:text-green-700">
                                 {{ $item->judul }}
                             </h3>
                             <div class="flex items-center space-x-4 text-xs text-gray-500 mt-4">
